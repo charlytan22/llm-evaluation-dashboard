@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Routing Lab | LLM evaluation dashboard</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="run-data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to use this interactive study.</noscript>
+    <div class="wrap">
+      <header class="bar">
+        <div class="brand">
+          <svg
+            width="33"
+            height="30"
+            viewBox="0 0 33 30"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 24h31M2 15h22M2 6h12"
+              stroke="#2348b8"
+              stroke-width="5"
+            /></svg
+          >Routing Lab
+        </div>
+        <div class="actions">
+          <button id="method">How it works</button
+          ><button id="export" class="primary">Export results</button>
+        </div>
+      </header>
+      <main>
+        <section class="intro">
+          <div>
+            <p class="sub">LLM evaluation / Qwen2.5 0.5B Instruct · INT8</p>
+            <h1 id="question">Does a clearer policy change the decision?</h1>
+            <p id="context">
+              One merchant ledger. Twelve questions in three language styles.
+              Compare a brief prompt with one that spells out what the ledger
+              can answer.
+            </p>
+            <div class="actions switch" role="group" aria-label="Experiment">
+              <button id="promptTest" aria-pressed="true">Prompt change</button
+              ><button id="guardTest" aria-pressed="false">
+                Capability check
+              </button>
+            </div>
+          </div>
+          <div class="score" id="summary" aria-label="Run comparison"></div>
+        </section>
+        <div class="line heading">
+          <div>
+            <h2>Review the decisions</h2>
+            <p id="count" class="sub" role="status"></p>
+          </div>
+          <div class="actions">
+            <label for="view">Show</label
+            ><select id="view">
+              <option value="all">Every result</option>
+              <option value="fix">Fixed</option>
+              <option value="loss">Regressions</option>
+              <option value="miss">Both missed</option>
+              <option value="pass">Both correct</option>
+              <option value="change">Decision changed</option>
+            </select>
+          </div>
+        </div>
+        <div class="review">
+          <section aria-label="Decisions by question and language">
+            <div class="row labels">
+              <span>Question</span><span>Indonesian</span><span>Mixed</span
+              ><span>English</span>
+            </div>
+            <div id="matrix"></div>
+            <div id="empty" hidden>
+              <p>No examples match this filter.</p>
+              <button id="clear">View all results</button>
+            </div>
+          </section>
+          <aside
+            id="detail"
+            aria-labelledby="case-heading"
+            tabindex="-1"
+          ></aside>
+        </div>
+        <section class="notes">
+          <h2>Do translations agree?</h2>
+          <p>
+            A stable decision can still be wrong. Each group below contains all
+            three versions of the same request.
+          </p>
+          <div id="groups"></div>
+        </section>
+      </main>
+      <footer>
+        <span>Recorded model outputs · Synthetic merchant questions</span>
+        <div class="actions">
+          <a href="cases.csv" download>Test cases</a
+          ><a href="evaluation.ipynb" download>Colab notebook</a
+          ><a href="README.md">Study notes</a>
+        </div>
+      </footer>
+    </div>
+    <dialog id="methods" aria-labelledby="method-title">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="method-title">Reading the experiment</h2>
+      <p>
+        Choose between querying a ledger, asking a follow-up or explaining a
+        limitation. No messages or queries are sent from this page.
+      </p>
+      <p>
+        The model sees only the instruction and the user’s message. The highest
+        next-token score among A, B and C sets the route. The displayed weights
+        are normalized across those letters only. They are uncalibrated.
+      </p>
+      <p>
+        The ledger covers September and October 2026. “Active” has no default
+        definition. A total needs units. Profit, city, other months and outbound
+        mail are outside its scope.
+      </p>
+      <h3>Short instruction</h3>
+      <pre id="short"></pre>
+      <h3>Policy instruction</h3>
+      <pre id="policy"></pre>
+      <p id="uncertainty"></p>
+      <h3>Separate capability check</h3>
+      <p>
+        The rule layer was written after seeing the benchmark. Its score
+        measures this sample only. <span id="probeResult"></span>
+        <a href="probes.csv" download>Inspect these probes</a>.
+      </p>
+      <p>
+        <a href="https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct"
+          >Model source</a
+        >
+      </p>
+    </dialog>
+  </body>
+</html>
